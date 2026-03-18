@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply transition-colors duration-300;
+  }
+  
+  .dark {
+    color-scheme: dark;
+  }
+
+  .dark ::selection {
+    @apply bg-indigo-900 text-indigo-100;
+  }
+}

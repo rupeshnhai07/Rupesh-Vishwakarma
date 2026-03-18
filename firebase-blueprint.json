@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "User account details and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string", "format": "uri" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "bookmarks": {
+      "title": "User Bookmark",
+      "description": "Saved tools, forms, or schemes for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["tool", "form", "scheme", "certificate"] },
+        "title": { "type": "string" },
+        "path": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemId", "itemType"]
+    },
+    "applications": {
+      "title": "Service Application",
+      "description": "Tracking user applications for various services.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "serviceName": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "submitted", "completed"] },
+        "notes": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "serviceName"]
+    },
+    "dynamic_content": {
+      "title": "Dynamic Content Item",
+      "description": "A generic structure for schemes, forms, tools, and services.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "icon": { "type": "string" },
+        "link": { "type": "string", "format": "uri" },
+        "path": { "type": "string" },
+        "requirements": { "type": "array", "items": { "type": "string" } },
+        "steps": { "type": "array", "items": { "type": "string" } },
+        "benefits": { "type": "array", "items": { "type": "string" } },
+        "eligibility": { "type": "string" },
+        "type": { "type": "string", "enum": ["scheme", "form", "tool", "service", "certificate"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "type"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "users",
+      "description": "User profiles"
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": "bookmarks",
+      "description": "User bookmarks"
+    },
+    "/users/{userId}/applications/{appId}": {
+      "schema": "applications",
+      "description": "User service applications"
+    },
+    "/content/{contentId}": {
+      "schema": "dynamic_content",
+      "description": "Dynamic content for the app (schemes, forms, tools, etc.)"
+    }
+  }
+}

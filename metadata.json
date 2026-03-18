@@ -1,0 +1,9 @@
+{
+  "name": "India Utility Hub",
+  "description": "A comprehensive platform for daily online tools, government forms, certificates, and schemes in India.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
